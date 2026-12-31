@@ -1,6 +1,6 @@
-# Agentic RAG Platform (MVP)
+# Agentic RAG Platform
 
-A production-style Agentic RAG system: hybrid retrieval (vector + BM25),
+A production Agentic RAG system: hybrid retrieval (vector + BM25),
 cross-encoder reranking, LangGraph-orchestrated agent with retrieval
 retries and web fallback, citation verification, groundedness scoring,
 and hallucination detection — all running on local open-source models
