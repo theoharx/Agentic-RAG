@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    # After first `docker compose up`, run once:
+    #   docker exec -it <ollama_container> ollama pull llama3.1:8b
+    #   docker exec -it <ollama_container> ollama pull bge-m3
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - LLM_MODEL=llama3.1:8b
+      - EMBEDDING_MODEL=bge-m3
+      - CHROMA_PERSIST_DIR=/app/vector_db
+      - DATABASE_URL=sqlite+aiosqlite:////app/data/app.db
+    volumes:
+      - ../data:/app/data
+      - ../vector_db:/app/vector_db
+      - ../logs:/app/logs
+    depends_on:
+      - ollama
+
+volumes:
+  ollama_data:
